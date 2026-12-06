@@ -1,0 +1,223 @@
+# 🏠 SAHULAT – Smart Home Services Booking & Cost Estimator
+
+**SAHULAT** is a Python-based home services booking and cost estimation application built using Streamlit. It helps customers explore common home services, view estimated costs in PKR, submit service requests, and track their bookings through a simple interface.
+
+🔗 **Live Application:** [SAHULAT – Streamlit App](https://femhackathonnn-sj.streamlit.app/)
+
+---
+
+## 📌 Problem Statement
+
+Finding household repair and maintenance services can be confusing when service options, estimated costs, and booking statuses are unclear.
+
+SAHULAT provides a simple platform where customers can explore services, get estimated price ranges, and manage their service requests. Administrators can manage bookings through a separate dashboard.
+
+## ✨ Key Features
+
+### 👤 Customer Portal
+- Customer registration and login.
+- Password hashing for account security.
+- Browse available home services.
+- View estimated service costs in PKR.
+- Submit service booking requests.
+- Receive a unique booking ID.
+- View personal booking history.
+- Cancel Pending or Confirmed bookings.
+
+### 🛠️ Admin Portal
+- Separate administrator login.
+- Dashboard with booking statistics.
+- View all customer bookings.
+- Search bookings by booking ID or customer name.
+- Filter bookings by status.
+- Update booking statuses.
+
+### 🌐 Additional Features
+- English and Roman Urdu interface.
+- Service cards with images and descriptions.
+- Responsive Streamlit interface.
+- CSV-based data storage.
+- Input validation and error handling.
+
+## 🧰 Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application logic |
+| Streamlit | User interface |
+| Pandas | Data analysis library (declared dependency) |
+| CSV | Data persistence |
+| Python Standard Library | Authentication, file handling and utilities |
+| OpenCode | AI coding assistant |
+
+## 🏗️ Project Structure
+
+```text
+SAHULAT/
+│
+├── app.py
+├── config.py
+├── requirements.txt
+├── README.md
+│
+├── assets/
+│   └── images/
+│
+├── data/
+│   ├── customers.csv
+│   └── bookings.csv
+│
+├── models/
+│   └── Customer and Booking models
+│
+├── services/
+│   ├── authentication.py
+│   ├── booking_manager.py
+│   ├── calculator.py
+│   ├── service_catalog.py
+│   └── translations.py
+│
+└── storage/
+    └── csv_storage.py
+```
+
+## 🔄 Application Flowchart
+
+The following flowchart explains how SAHULAT works, from opening the application to customer booking and administrator management.
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Open SAHULAT Application]
+    B --> C[Home Page]
+    C --> D{Select Portal}
+
+    D -->|Customer Portal| E{Login or Register}
+    E -->|Register| F[Create Customer Account]
+    F --> G[Customer Dashboard]
+    E -->|Login| H[Authenticate Customer]
+    H --> G
+
+    G --> I[Select Home Service]
+    I --> J[Calculate Estimated Cost]
+    J --> K[Enter Booking Details]
+    K --> L{Validate Input}
+    L -->|Invalid| K
+    L -->|Valid| M[Create Booking]
+    M --> N[Save Booking in CSV]
+    N --> O[Generate Booking ID]
+    O --> P[View Booking History]
+    P --> Q[Cancel if Pending or Confirmed]
+
+    D -->|Admin Portal| R[Admin Login]
+    R --> S{Credentials Valid?}
+    S -->|No| R
+    S -->|Yes| T[Admin Dashboard]
+    T --> U[View and Search Bookings]
+    U --> V[Filter and Update Status]
+    V --> W[Save Changes in CSV]
+
+    Q --> X([End])
+    W --> X
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Open the Project Folder
+
+```bash
+cd SAHULAT
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Admin Credentials
+
+The application requires administrator credentials through environment variables.
+
+**Windows PowerShell:**
+
+```powershell
+$env:SAHULAT_ADMIN_USERNAME = "your-admin-name"
+$env:SAHULAT_ADMIN_PASSWORD = "your-strong-password"
+```
+
+**Windows CMD:**
+
+```cmd
+set SAHULAT_ADMIN_USERNAME=your-admin-name
+set SAHULAT_ADMIN_PASSWORD=your-strong-password
+```
+
+For Streamlit Community Cloud, configure these values in **App Settings → Secrets**:
+
+```toml
+SAHULAT_ADMIN_USERNAME = "your-admin-name"
+SAHULAT_ADMIN_PASSWORD = "your-strong-password"
+```
+
+Never upload real passwords or credentials to GitHub.
+
+### 5. Run the Application
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your browser.
+
+## 💾 Data Storage
+
+SAHULAT uses CSV files to store application data:
+
+- `customers.csv` – Customer records.
+- `bookings.csv` – Service booking records.
+
+The files are created automatically when missing. This is a prototype storage approach and is not intended for production-scale multi-user applications.
+
+## 🔐 Security
+
+- Customer passwords are stored as salted PBKDF2-HMAC-SHA256 hashes.
+- Customer booking history is associated with the authenticated customer ID.
+- Administrator credentials are configured through environment variables or Streamlit Secrets.
+- Sensitive files and credentials should not be committed to GitHub.
+
+## ⚠️ Project Limitations
+
+SAHULAT is a hackathon prototype and demonstration project.
+
+- Price ranges are illustrative estimates, not official quotations.
+- No online payment gateway is integrated.
+- No technician dispatch system is available.
+- Service providers are not independently verified.
+- No real-time notification system is integrated.
+- CSV storage is not a production database.
+
+The application is intended for demonstration and synthetic test data. Do not enter real customer information into a public demo.
+
+## 🚀 Future Improvements
+
+- Integration with a production database such as PostgreSQL.
+- Online payment integration.
+- Service provider registration and verification.
+- Technician assignment and tracking.
+- Booking notifications.
+- More language support.
+- AI-powered service recommendations.
+
+## 👩‍💻 Development
+
+This project was developed using Python and Streamlit, with OpenCode used as an AI coding assistant.
+
+## 📄 License
+
+This project is developed for educational and hackathon demonstration purposes.
